@@ -1,0 +1,136 @@
+1. PowerShell 관리자 권한 실행
+시작 메뉴에서 PowerShell 검색 후 관리자 권한으로 실행
+
+2. WSL 상태 확인
+wsl --status 
+  >> 정상 예시
+  >> 기본 버전: 2
+
+3. WSL 설치
+wsl --install
+  >> 작업을 완료했습니다.
+  >> 시스템을 다시 시작하면 변경 사항이 적용됩니다.
+  **** 반드시 PC 재부팅 ****
+
+4.WSL2 기본 버전 설정
+재부팅 후 PowerShell에서 실행
+wsl --set-default-version 2
+
+>> 확인 
+wsl --status
+  >> 정상예시  기본 버전: 2
+
+
+5.설치 가능한 Ubuntu 목록 확인
+wsl --list --online
+
+목록에서 아래 항목 확인
+  Ubuntu-24.04    Ubuntu 24.04 LTS
+  
+
+6.Ubuntu 24.04 설치
+wsl --install -d Ubuntu-24.04
+
+
+7.Ubuntu 사용자 계정 생성
+아래 메시지가 나오면 사용자명을 입력합니다.
+>> 예시 :  sm759
+
+비밀번호를 입력하고 한 번 더 입력
+  아래 메시지가 나오면 성공입니다.
+  passwd: password updated successfully
+  
+8. Ubuntu 실행 확인
+  아래와 비슷한 화면이 나오면 Ubuntu 설치가 완료
+   >> sm759@LeeSooMi-Book3:/mnt/c/Users/sm759$
+
+ROS2 설치는 Ubuntu 홈 폴더에서 진행하는 것이 좋으므로 이동합니다
+cd ~
+pwd
+
+9.Ubuntu 업데이트
+sudo apt update
+sudo apt upgrade -y
+
+명령이 끝나고 다시 아래처럼 프롬프트가 나오면 정상
+sm759@LeeSooMi-Book3:~$
+
+
+10. Ubuntu 버전 확인
+lsb_release -a
+  >> 정상 예시  
+  Description: Ubuntu 24.04 LTS
+  Release: 24.04
+
+11. ROS2 설치 준비
+sudo apt install software-properties-common -y
+sudo add-apt-repository universe
+
+  아래 메시지가 나오면 Enter를 누릅니다.
+  Press [ENTER] to continue or Ctrl-c to cancel.
+
+그 다음 실행
+sudo apt update
+sudo apt install curl -y
+
+12. ROS2 저장소 키 등록
+sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
+-o /usr/share/keyrings/ros-archive-keyring.gpg
+
+13. ROS2 Jazzy 저장소 등록
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu noble main" | sudo tee /etc/apt/sources.list.d/ros2.list
+
+14.저장소 업데이트
+sudo apt update
+
+15. ROS2 Jazzy 설치 가능 여부 확인
+apt search ros-jazzy-desktop
+  >>  아래 항목이 보이면 정상입니다.
+  ros-jazzy-desktop
+
+16. ROS2 Jazzy 설치
+sudo apt install ros-jazzy-desktop -y
+  시간이 조금 걸림
+
+17. ROS2 환경변수 등록
+echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+
+18. ROS2 설치 확인
+printenv | grep ROS
+  > 정상예시
+  ROS_VERSION=2
+  ROS_PYTHON_VERSION=3
+  ROS_DISTRO=jazzy
+
+19. ROS2 통신 테스트
+터미널1
+ros2 run demo_nodes_cpp talker
+
+터미널2 : 두 번째 터미널을 새로 열고 실행
+wsl
+
+Ubuntu로 들어간 뒤 실행
+cd ~
+ros2 run demo_nodes_py listener
+
+  정상 결과는 
+  첫 번째 터미널에서
+  Publishing: 'Hello World: 1'
+  
+  두 번째 터미널에서
+  I heard: [Hello World: 1]
+숫자 증가
+
+20. ROS2 개발 도구 설치
+sudo apt install -y python3-colcon-common-extensions
+sudo apt install -y python3-rosdep
+
+21. rosdep 초기화
+sudo rosdep init
+rosdep update
+  >>  마지막에 아래 문장이 나오면 정상입니다.
+  updated cache in /home/사용자명/.ros/rosdep/sources.cache
+
+
+=============  카메라 제외 기본설치 완료
